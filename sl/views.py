@@ -4,6 +4,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.decorators import api_view
+from rest_framework.viewsets import ModelViewSet
+from rest_framework.permissions import IsAuthenticated
 
 from .models import Usuario, Imovel, Contrato, Pagamento
 from .serializers import (
@@ -50,9 +52,9 @@ def listar_usuario(request):
 
              
      #IMOVEL 
-class ImovelListCreateAPIView(ListCreateAPIView): #get e post 
-    queryset = Imovel.objects.all()
-    serializer_class = ImovelSerializer 
+# class ImovelListCreateAPIView(ListCreateAPIView): #get e post 
+#     queryset = Imovel.objects.all()
+#     serializer_class = ImovelSerializer 
 
 ######################### GET E POST 
 @api_view(['GET', 'POST'])
@@ -70,10 +72,10 @@ def listar_imovel(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
          
-########################### UPDATE E DELETE
-class ImovelDetailView(RetrieveUpdateDestroyAPIView):
-    queryset = Imovel.objects.all()
-    serializer_class = ImovelSerializer
+# ########################### UPDATE E DELETE
+# class ImovelDetailView(RetrieveUpdateDestroyAPIView):
+#     queryset = Imovel.objects.all()
+#     serializer_class = ImovelSerializer
 
 
 
@@ -83,9 +85,9 @@ class ImovelDetailView(RetrieveUpdateDestroyAPIView):
 ###################### CONTRATO
 
 
-class ContratoListCreateAPIView(ListCreateAPIView): #get e post 
-    queryset =  Contrato.objects.all()
-    serializer_class =  ContratoSerializer 
+# class ContratoListCreateAPIView(ListCreateAPIView): #get e post 
+#     queryset =  Contrato.objects.all()
+#     serializer_class =  ContratoSerializer 
 
 ######################### GET E POST 
 @api_view(['GET', 'POST'])
@@ -103,18 +105,18 @@ def listar_contrato(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
          
-########################### UPDATE E DELETE
-class  ContratoDetailView(RetrieveUpdateDestroyAPIView):
-    queryset =  Contrato.objects.all()
-    serializer_class =  ContratoSerializer
+# ########################### UPDATE E DELETE
+# class  ContratoDetailView(RetrieveUpdateDestroyAPIView):
+#     queryset =  Contrato.objects.all()
+#     serializer_class =  ContratoSerializer
 
 
 
 
-################################ PAGAMENTO 
-class PagamentoListCreateAPIView(ListCreateAPIView): #get e post 
-    queryset =  Pagamento.objects.all()
-    serializer_class = PagamentoSerializer 
+# ################################ PAGAMENTO 
+# class PagamentoListCreateAPIView(ListCreateAPIView): #get e post 
+#     queryset =  Pagamento.objects.all()
+#     serializer_class = PagamentoSerializer 
 
 ######################### GET E POST 
 @api_view(['GET', 'POST'])
@@ -132,35 +134,199 @@ def listar_Pagamento(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
          
-########################### UPDATE E DELETE
-class PagamentoDetailView(RetrieveUpdateDestroyAPIView):
-    queryset =  Pagamento.objects.all()
-    serializer_class =  PagamentoSerializer
+# ########################### UPDATE E DELETE
+# class PagamentoDetailView(RetrieveUpdateDestroyAPIView):
+#     queryset =  Pagamento.objects.all()
+#     serializer_class =  PagamentoSerializer
 
 
-############################# via APIViwe ####################################
-class UsuarioListCreateAPIView(APIView):
+# ############################# via APIViwe ####################################
+# class UsuarioListCreateAPIView(APIView):
 
-    def get(self,request):
-        usuario = Usuario.objects.all()
-        serializer = UsuarioSerializer(usuario, many=True)
-        return Response(serializer.data)
+#     def get(self,request):
+#         usuario = Usuario.objects.all()
+#         serializer = UsuarioSerializer(usuario, many=True)
+#         return Response(serializer.data)
     
-    def post(self,request):
-        serializer = UsuarioSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
+#     def post(self,request):
+#         serializer = UsuarioSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
     
 
 
-class UsuarioDetailView(APIView):
+# class UsuarioDetailView(APIView): #put e delete
 
-    def get_object(self,pk):
-        return Usuario.objects.get(pk=pk)
+#     def get_object(self,pk):
+#         return Usuario.objects.get(pk=pk)
     
-    def get(self,request,pk):
-        usuario = self.get_object(pk)
-        serializer = UsuarioSerializer(usuario)
-        return Response (serializer.data)
+#     def get(self,request,pk):
+#         usuario = self.get_object(pk)
+#         serializer = UsuarioSerializer(usuario)
+#         return Response (serializer.data)
+    
+#     def delete(self,request,pk):
+#         usuario = self.get_object(pk)
+#         usuario.delete()
+#         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+#     def put(self, request, pk):
+#         usuario = self.get_object(pk)
+#         serializer = UsuarioSerializer(usuario, data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+
+
+# ##############################  IMOVEL
+
+# class ImovelListCreateAPIView(APIView):
+
+#     def get(self,request):
+#         imovel = Imovel.objects.all()
+#         serializer = ImovelSerializer(imovel, many=True) 
+#         return Response(serializer.data)
+    
+#     def post(self,request):
+#         serializer = ImovelSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
+    
+
+
+# class ImovelDetailView(APIView): #put e delete
+
+#     def get_object(self,pk):
+#         return Imovel.objects.get(pk=pk)
+    
+#     def get(self,request,pk):
+#         Imovel = self.get_object(pk)
+#         serializer = ImovelSerializer(Imovel)
+#         return Response (serializer.data)
+    
+#     def delete(self,request,pk):
+#         Imovel = self.get_object(pk)
+#         Imovel.delete()
+#         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+#     def put(self, request, pk):
+#         Imovel = self.get_object(pk)
+#         serializer = ImovelSerializer(Imovel, data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    
+
+
+# ##################### PAGAMENTOS ###########
+# class PagamentoListCreateAPIView(APIView):
+
+#     def get(self,request):
+#         pagamento = Pagamento.objects.all()
+#         serializer = PagamentoSerializer(pagamento, many=True)
+#         return Response(serializer.data)
+    
+#     def post(self,request):
+#         serializer = PagamentoSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
+    
+
+
+# class PagamentoDetailView(APIView): #put e delete
+
+#     def get_object(self,pk):
+#         return Pagamento.objects.get(pk=pk)
+    
+#     def get(self,request,pk):
+#         Pagamento = self.get_object(pk)
+#         serializer = PagamentoSerializer(Pagamento)
+#         return Response (serializer.data)
+    
+#     def delete(self,request,pk):
+#         Pagamento = self.get_object(pk)
+#         Pagamento.delete()
+#         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+#     def put(self, request, pk):
+#         pagamento = self.get_object(pk)
+#         serializer = PagamentoSerializer(pagamento, data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+# ################################# CONTRATO ############
+# class ContratoListCreateAPIView(APIView):
+
+#     def get(self,request):
+#         contrato = Contrato.objects.all()
+#         serializer = ContratoSerializer(contrato, many=True)
+#         return Response(serializer.data)
+    
+#     def post(self,request):
+#         serializer = ContratoSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.data, status=status.HTTP_400_BAD_REQUEST)
+    
+
+
+# class ContratoDetailView(APIView): #put e delete
+
+#     def get_object(self,pk):
+#         return Contrato.objects.get(pk=pk)
+    
+#     def get(self,request,pk):
+#         contrato = self.get_object(pk)
+#         serializer = ContratoSerializer(Contrato)
+#         return Response (serializer.data)
+    
+#     def delete(self,request,pk):
+#         contrato = self.get_object(pk)
+#         Contrato.delete()
+#         return Response(status=status.HTTP_204_NO_CONTENT)
+    
+#     def put(self, request, pk):
+#         contrato = self.get_object(pk)
+#         serializer = UsuarioSerializer(contrato, data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
+
+######################## model viweSET ########################################
+
+class UsuarioViewSet(ModelViewSet):
+    queryset = Usuario.objects.all() 
+    serializer_class = UsuarioSerializer
+    permission_classes = [IsAuthenticated]
+
+class ImovelViewSet(ModelViewSet):
+    queryset = Imovel.objects.all()
+    serializer_class = ImovelSerializer
+
+class PagamentoViewSet(ModelViewSet):
+    queryset = Pagamento.objects.all()
+    serializer_class = PagamentoSerializer
+
+class ContratoViewSet(ModelViewSet):
+    queryset = Contrato.objects.all()
+    serializer_class = ContratoSerializer
+
