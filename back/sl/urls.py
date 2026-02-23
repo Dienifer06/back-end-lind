@@ -1,28 +1,43 @@
-from django.urls import path
+from django.urls import path, include
 from .views import *
+from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
+
+router = DefaultRouter()
+ 
+router.register(r'usuarios', UsuarioViewSet)
+router.register(r'imoveis', ImovelViewSet)
+router.register(r'contratos', ContratoViewSet)
+router.register(r'pagamentos', PagamentoViewSet)
 urlpatterns = [
-    path('usuarios/', UsuarioListCreateAPIView.as_view(), name='usuario-list-create'),
-    path('usuario/<int:pk>/', UsuarioUpdateDestroyView.as_view()),
-    path('user', listar_usuario),
+    # path('usuarios', UsuarioListCreateAPIView.as_view()),
+    # path('usuario/<int:pk>', UsuarioDetailView.as_view()),
+ 
+    path('users', listar_usuario, name="listar_usuarios"),
+    
+    path('', include(router.urls)),
 
-    # IMOVEL 
-    path('imovel/', ImovelListCreateAPIView.as_view(), name='imovel-list-create'),
-    path('imovel/<int:pk>/', ImovelUpdateDestroyView.as_view()),
-    path('imovel/list/', listar_imovel,),
-
-     #  PAGAMENTO 
-    path('pagamento/', PagamentoListCreateAPIView.as_view(), name='pagamento-list-create'),
-    path('pagamento/<int:pk>/', PagamentoListCreateAPIView.as_view()),
-    path('pagamento/list/', listar_Pagamento),
-
-
-    # CONTRATO
-    path('contrato/', ContratoListCreateAPIView.as_view(), name='contrato-list-create'),
-    path('contrato/<int:pk>/', ContratoListCreateAPIView.as_view()),
-    path('contrato/list/', listar_contrato),
+    path('token', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('refresh', TokenRefreshView.as_view(), name='token_refresh'), #para iniciar novamente 
+ 
+    # path('imoveis', ImovelListCreateAPIView.as_view()),
+    # path('imovel/<int:pk>', ImovelDetailView.as_view()),
+    # path('property', listar_imovel),
+ 
+    # path('contratos', ContratoListCreateAPIView.as_view()),
+    # path('contrato/<int:pk>', ContratoDetailView.as_view()),
+    # path('contracts', listar_contrato),
+ 
+    # path('pagamentos', PagamentoListCreateAPIView.as_view()),
+    # path('pagamento/<int:pk>',PagamentoDetailView.as_view()),
+    # path('payments', listar_pagamento),
 ]
 
+ 
 
 
 
