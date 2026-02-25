@@ -19,6 +19,7 @@ class Imovel(models.Model):
         ('DISPONIVEL', 'disponivel'),
         ('ALUGADO', 'alugado')
     ]
+
     titulo = models.CharField(max_length=100)
     tipo = models.CharField(max_length=50)
     valor_aluguel = models.DecimalField(max_digits=10, decimal_places=2)
@@ -32,6 +33,7 @@ class Imovel(models.Model):
 class Contrato(models.Model):
     data_inicio = models.DateTimeField()
     data_fim = models.DateTimeField()
+    valor = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     imovel = models.ForeignKey(Imovel, on_delete=models.CASCADE)
     locador = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='locador_contrato')
     locatario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='locatario_contrato')

@@ -6,6 +6,8 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated
+from .filters import *
+from django_filters.rest_framework import DjangoFilterBackend
 
 from .models import Usuario, Imovel, Contrato, Pagamento
 from .serializers import (
@@ -313,20 +315,71 @@ def listar_Pagamento(request):
 
 ######################## model viweSET ########################################
 
+# class UsuarioViewSet(ModelViewSet):
+#     queryset = Usuario.objects.all() 
+#     serializer_class = UsuarioSerializer
+#     permission_classes = [IsAuthenticated]
+
+# class ImovelViewSet(ModelViewSet):
+#     queryset = Imovel.objects.all()
+#     serializer_class = ImovelSerializer
+
+# class PagamentoViewSet(ModelViewSet):
+#     queryset = Pagamento.objects.all()
+#     serializer_class = PagamentoSerializer
+
+# class ContratoViewSet(ModelViewSet):
+#     queryset = Contrato.objects.all()
+#     serializer_class = ContratoSerializer
+
+
+
 class UsuarioViewSet(ModelViewSet):
     queryset = Usuario.objects.all() 
     serializer_class = UsuarioSerializer
-    permission_classes = [IsAuthenticated]
+    # permission_classes = [IsAuthenticated]
+    # def get_queryset(self):
+    #     tipo = self.request.query_params.get('tipo') #query_params específico para bsucar filtros 
+    #     if tipo:
+    #         self.queryset = self.queryset.filter(tipo=tipo)
+    #     return super().get_queryset()
+
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = UsuarioFilter
 
 class ImovelViewSet(ModelViewSet):
     queryset = Imovel.objects.all()
     serializer_class = ImovelSerializer
 
+
+     
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ImovelFilter
+    # def get_queryset(self):
+    #     queryset = super().get_queryset()  # pega todos os imóveis
+    #     tipo = self.request.query_params.get('tipo')
+    #     status = self.request.query_params.get('status')
+
+    #     if tipo:
+    #         queryset = queryset.filter(tipo=tipo)
+    #     if status:
+    #         queryset = queryset.filter(status=status)
+
+    #     return queryset
+
 class PagamentoViewSet(ModelViewSet):
     queryset = Pagamento.objects.all()
     serializer_class = PagamentoSerializer
 
+     
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = PagamentoFilter
+
 class ContratoViewSet(ModelViewSet):
     queryset = Contrato.objects.all()
     serializer_class = ContratoSerializer
+
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ContratoFilter
+
 

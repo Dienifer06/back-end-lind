@@ -37,7 +37,6 @@ urlpatterns = [
     # path('payments', listar_pagamento),
 ]
 
-
  
 
 
